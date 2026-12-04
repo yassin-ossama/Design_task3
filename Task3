@@ -1,0 +1,100 @@
+# Task 3 – Pick and Place Using ROS 2 Actions
+
+## Overview
+
+This task implements a Pick and Place system using a custom ROS 2 Action.
+
+The robot:
+1. Opens the gripper.
+2. Moves to the pick position.
+3. Closes the gripper.
+4. Moves to the drop position.
+5. Opens the gripper to release the object.
+
+The action server calculates the required joint positions using inverse kinematics and publishes trajectories to the robot controller.
+
+## Requirements
+
+- Ubuntu 24.04
+- ROS 2 Jazzy
+- Gazebo and RViz
+- ESP32 and servo hardware (for physical testing)
+
+## 1. Build the Workspace
+
+```bash
+cd ~/Mechatronics/Design/Assignment3/ros22_ws
+
+source /opt/ros/jazzy/setup.bash
+
+colcon build --symlink-install
+
+source install/setup.bash
+```
+
+## 2. Run the Simulation and Hardware Bridge
+
+**Terminal 1:**
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ~/Mechatronics/Design/Assignment3/ros22_ws
+source install/setup.bash
+
+ros2 launch arm_simulation simulation_control.launch.py
+```
+
+This launches Gazebo, RViz, and the hardware bridge.
+
+## 3. Run the Pick and Place Action Server
+
+**Terminal 2:**
+
+```bash
+source /opt/ros/jazzy/setup.bash
+cd ~/Mechatronics/Design/Assignment3/ros22_ws
+source install/setup.bash
+
+ros2 run arm_control pick_and_place_server
+```
+
+This starts the action server and waits for Pick and Place goals.
+
+## 4. Send a Pick and Place Goal
+
+**Terminal 3:**
+
+### Example 1
+
+```bash
+ros2 action send_goal /pick_and_place arm_interfaces/action/PickAndPlace "{pick_pose: {position: {x: 0.20, y: 0.05, z: 0.18}}, drop_pose: {position: {x: 0.12, y: -0.05, z: 0.32}}}" --feedback
+```
+
+### Example 2
+
+```bash
+ros2 action send_goal /pick_and_place arm_interfaces/action/PickAndPlace "{pick_pose: {position: {x: 0.18, y: 0.08, z: 0.20}}, drop_pose: {position: {x: 0.15, y: -0.08, z: 0.30}}}" --feedback
+```
+
+The `--feedback` option displays feedback from the action server while the robot executes the task.
+
+## 5. Feedback
+
+The action server publishes feedback during the Pick and Place process:
+
+| Status | Description |
+|---|---|
+| 0 | Moving to object |
+| 1 | Gripping |
+| 2 | Moving object |
+| 3 | Dropping |
+
+After execution, the terminal displays the final action result, indicating whether the goal succeeded or was aborted.
+
+## Notes
+
+- Pick and drop coordinates are specified in meters.
+- Make sure the selected positions are reachable by the robot.
+- Keep the simulation and action server running while sending goals.
+- For physical testing, connect and power the ESP32 and servos before running the task.
+- Run the commands in separate terminals as indicated above.
