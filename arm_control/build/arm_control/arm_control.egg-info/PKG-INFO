@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: arm-control
+Version: 0.1.0
+Summary: FK/IK and the /pick_and_place action server for the robotic arm
+Maintainer: team
+Maintainer-email: team@example.com
+License: MIT

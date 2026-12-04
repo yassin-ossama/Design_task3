@@ -1,0 +1,2 @@
+[console_scripts]
+pick_and_place_server = arm_control.pick_and_place_server:main
